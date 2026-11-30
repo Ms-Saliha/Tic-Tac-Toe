@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe Arcade 4.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">✦ ARCADE <span>4.0</span></div>
+      <div class="profile">
+        <span id="avatarDisplay">😎</span>
+        <span id="playerDisplay">Player</span>
+        <span id="levelDisplay" class="level-badge">LV 1</span>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-icon">✕ <span>○</span></div>
+        <h1>TIC TAC TOE</h1>
+        <p class="subtitle">ULTIMATE ARCADE EXPERIENCE</p>
+      </div>
+
+      <div class="panel">
+        <label>Player 1 Name</label>
+        <input id="playerName" maxlength="18" placeholder="Enter your name">
+
+        <div id="player2InputBox" class="hidden">
+          <label>Player 2 Name</label>
+          <input id="player2Name" maxlength="18" placeholder="Enter Player 2 name">
+        </div>
+
+        <label>Avatar</label>
+        <div class="avatars" id="avatarPicker">
+          <button class="avatar selected" data-avatar="😎">😎</button>
+          <button class="avatar" data-avatar="👾">👾</button>
+          <button class="avatar" data-avatar="🤖">🤖</button>
+          <button class="avatar" data-avatar="🦊">🦊</button>
+          <button class="avatar" data-avatar="🐼">🐼</button>
+          <button class="avatar" data-avatar="🚀">🚀</button>
+          <button class="avatar" data-avatar="👑">👑</button>
+          <button class="avatar" data-avatar="🎮">🎮</button>
+        </div>
+
+        <label>Game Mode</label>
+        <div class="mode-grid">
+          <button class="choice selected" data-mode="computer">🤖 Computer</button>
+          <button class="choice" data-mode="twoPlayer">👥 2 Players</button>
+        </div>
+
+        <label>Difficulty</label>
+        <div class="difficulty-grid">
+          <button class="choice selected" data-difficulty="easy">Easy</button>
+          <button class="choice" data-difficulty="medium">Medium</button>
+          <button class="choice" data-difficulty="hard">Hard</button>
+        </div>
+
+        <label>Tournament</label>
+        <div class="difficulty-grid">
+          <button class="choice selected" data-rounds="1">Single</button>
+          <button class="choice" data-rounds="3">Best of 3</button>
+          <button class="choice" data-rounds="5">Best of 5</button>
+        </div>
+
+        <button class="primary-btn" id="startBtn">
+          START GAME 🚀
+        </button>
+      </div>
+
+      <div class="stats-mini">
+        <div class="mini-card">
+          <span>🪙</span>
+          <strong id="coinsDisplay">0</strong>
+          <small>Coins</small>
+        </div>
+
+        <div class="mini-card">
+          <span>⭐</span>
+          <strong id="xpDisplay">0</strong>
+          <small>XP</small>
+        </div>
+
+        <div class="mini-card">
+          <span>🏆</span>
+          <strong id="winsDisplay">0</strong>
+          <small>Wins</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🎯 Daily Challenges</h2>
+        <div id="dailyChallenges"></div>
+      </div>
+
+      <div class="panel">
+        <h2>🌐 Multiplayer Lobby</h2>
+        <p class="muted">
+          Local 2-player mode is available on this device.
+        </p>
+
+        <div class="lobby-box">
+          <div class="lobby-icon">👥</div>
+          <h3>Local Multiplayer</h3>
+          <p>Play with another person on the same device.</p>
+
+          <button class="menu-btn" id="lobbyBtn">
+            OPEN 2 PLAYER MODE
+          </button>
+        </div>
+
+        <p class="muted small">
+          Online matchmaking requires a server and is not connected in this version.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-btn" id="statsBtn">📊 Statistics</button>
+        <button class="menu-btn" id="historyBtn">📜 History</button>
+        <button class="menu-btn" id="leaderboardBtn">🏆 Leaderboard</button>
+        <button class="menu-btn" id="storeBtn">🎨 Theme Store</button>
+        <button class="menu-btn" id="soundBtn">🔊 Sound ON</button>
+        <button class="menu-btn" id="resetBtn">♻ Reset Profile</button>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen">
+      <div class="panel game-panel">
+        <div id="tournamentInfo" class="tournament-info"></div>
+
+        <div class="scoreboard">
+          <div class="score-box">
+            <span id="gameAvatar">😎</span>
+            <small id="gamePlayerName">Player</small>
+            <strong id="playerScore">0</strong>
+            <small>X</small>
+          </div>
+
+          <div class="score-box">
+            <span id="opponentAvatar">🤖</span>
+            <small id="opponentName">Computer</small>
+            <strong id="opponentScore">0</strong>
+            <small>O</small>
+          </div>
+        </div>
+
+        <div class="turn-message" id="turnMessage">
+          Your turn
+        </div>
+
+        <div class="board" id="board">
+          <button class="cell" data-index="0"></button>
+          <button class="cell" data-index="1"></button>
+          <button class="cell" data-index="2"></button>
+          <button class="cell" data-index="3"></button>
+          <button class="cell" data-index="4"></button>
+          <button class="cell" data-index="5"></button>
+          <button class="cell" data-index="6"></button>
+          <button class="cell" data-index="7"></button>
+          <button class="cell" data-index="8"></button>
+        </div>
+
+        <div class="game-controls">
+          <button id="nextRoundBtn" class="primary-btn" disabled>
+            NEXT ROUND
+          </button>
+
+          <button id="restartBtn" class="menu-btn">
+            🔄 Restart Round
+          </button>
+
+          <button id="homeBtn" class="menu-btn">
+            🏠 Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section id="statsScreen" class="screen">
+      <div class="panel">
+        <h2>📊 Statistics</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>🏆</span>
+            <strong id="statWins">0</strong>
+            <small>Wins</small>
+          </div>
+
+          <div class="stat-card">
+            <span>❌</span>
+            <strong id="statLosses">0</strong>
+            <small>Losses</small>
+          </div>
+
+          <div class="stat-card">
+            <span>🤝</span>
+            <strong id="statDraws">0</strong>
+            <small>Draws</small>
+          </div>
+
+          <div class="stat-card">
+            <span>🎮</span>
+            <strong id="statGames">0</strong>
+            <small>Games</small>
+          </div>
+
+          <div class="stat-card">
+            <span>⭐</span>
+            <strong id="statXP">0</strong>
+            <small>XP</small>
+          </div>
+
+          <div class="stat-card">
+            <span>🪙</span>
+            <strong id="statCoins">0</strong>
+            <small>Coins</small>
+          </div>
+        </div>
+
+        <div class="level-section">
+          <h3 id="levelText">Level 1</h3>
+
+          <div class="xp-bar">
+            <div id="xpProgress"></div>
+          </div>
+
+          <small id="xpLabel">0 / 100 XP</small>
+        </div>
+
+        <button class="primary-btn backBtn">
+          BACK HOME
+        </button>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="historyScreen" class="screen">
+      <div class="panel">
+        <h2>📜 Match History</h2>
+
+        <div id="historyList"></div>
+
+        <button class="menu-btn" id="clearHistoryBtn">
+          Clear History
+        </button>
+
+        <button class="primary-btn backBtn">
+          BACK HOME
+        </button>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboardScreen" class="screen">
+      <div class="panel">
+        <h2>🏆 Leaderboard</h2>
+
+        <p class="muted">Local players ranked by wins</p>
+
+        <div id="leaderboardList"></div>
+
+        <button class="primary-btn backBtn">
+          BACK HOME
+        </button>
+      </div>
+    </section>
+
+    <!-- STORE -->
+    <section id="storeScreen" class="screen">
+      <div class="panel">
+        <h2>🎨 Theme Store</h2>
+
+        <p>
+          🪙 Your coins:
+          <strong id="storeCoins">0</strong>
+        </p>
+
+        <div id="themeStore"></div>
+
+        <button class="primary-btn backBtn">
+          BACK HOME
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      ARCADE 4.0 · PLAY · LEVEL UP · REPEAT
+    </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <div id="modalIcon">🏆</div>
+      <h2 id="modalTitle">Game Finished</h2>
+      <p id="modalMessage"></p>
+
+      <button id="modalBtn" class="primary-btn">
+        CONTINUE
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
